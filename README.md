@@ -1,60 +1,69 @@
-# Web Programmimg Project
+# Yazıhane
 
-Full-stack web uygulamasi. Backend Node.js + Express + Sequelize (SQLite), frontend ise ayri bir klasorde yer alir.
+**Yazıhane**, kullanıcıların blog yazıları oluşturabildiği, içeriklerle etkileşime girebildiği ve birden fazla siteyi destekleyen, modern bir **full-stack blog platformudur**.  
+Proje; ölçeklenebilir bir backend mimarisi, modüler bir frontend yapısı ve gerçek zamanlı metrik takibi üzerine inşa edilmiştir.
 
-## Ozellikler
-- Kullanici, post, yorum, kategori, galeri, duyuru, community ve begeni modulleri
-- Gercek zamanli metrikler ve ziyaretci sayaci
-- Dosya yukleme ve statik servis (`/uploads`)
-- JWT tabanli kimlik dogrulama
-
-## Teknoloji
-- Backend: Node.js, Express, Sequelize, SQLite
-- Frontend: (frontend klasorunde)
-
-## Proje Yapisi
-```
-backend/   # Express API, modeller, routerlar, migrationlar
-frontend/  # UI uygulamasi
-```
-
+---
+## Özellikler
+- Kullanıcı, post, yorum, kategori, galeri, duyuru ve community modülleri
+- Beğeni (like) sistemi
+- Gerçek zamanlı metrikler ve ziyaretçi sayacı
+- Host bazlı çoklu site desteği
+- Dosya yükleme ve statik servis (`/uploads`)
+- JWT tabanlı kimlik doğrulama ve yetkilendirme
+  
+---
 ## Kurulum
-
-### Backend
-```bash
+Backend
 cd backend
 npm install
-```
 
-`.env` dosyasi ornegi:
-```env
-JWT_SECRET=change_me
-SERVER_SIDE_SECRET_SALT=change_me_long_random
-ALLOWED_HOSTS=site1.example.com,site2.example.com
-SITE_HOST_MAP=site1=site1.example.com,site2=site2.example.com
-SITE_KEYS=site1,site2
-TRUST_PROXY=1
-```
-
-Baslatma:
-```bash
-npm start
-```
-
-### Frontend
-```bash
+Frontend
 cd frontend
 npm install
+
+## Uygulamayı başlatmak için:
+
+Backend
+cd backend
+npm start
+
+Frontend
+cd frontend
 npm run dev
-```
 
-## Onemli Endpointler
-- `GET /api/metrics` ve `GET /api/metrics/realtime`
-- `POST /api/metrics/visit`
-- `GET /api/metrics/:siteKey`
+Önemli Endpoint’ler
 
-Detayli metrik kullanimi icin `backend/README-metrics.md` dosyasina bakin.
+## GET /api/metrics
+
+## GET /api/metrics/realtime
+
+## POST /api/metrics/visit
+
+## GET /api/metrics/:siteKey
+
+---
 
 ## Notlar
-- Ziyaretci sayaci host bazli calisir, IP hashlenir ve gunluk tekil sayim yapar.
-- `TRUST_PROXY` ayari reverse proxy ortamlarinda gercek IP icin gereklidir.
+
+Ziyaretçi sayacı host bazlı çalışır.
+
+IP adresleri hash’lenerek saklanır ve günlük tekil ziyaret mantığıyla sayım yapılır.
+
+TRUST_PROXY ayarı, reverse proxy kullanılan ortamlarda gerçek istemci IP’sinin alınabilmesi için gereklidir.
+
+## Amaç
+
+Yazıhane, klasik blog sistemlerinden farklı olarak;
+ölçülebilirlik, çoklu site desteği ve gerçek zamanlı veri takibi gibi özellikleri merkeze alarak, geliştirilebilir ve genişletilebilir bir blog altyapısı sunmayı hedefler.
+
+## Teknoloji Yığını
+- **Backend:** Node.js, Express, Sequelize, SQLite  
+- **Frontend:** `frontend/` klasörü altında yer alan istemci uygulaması
+
+---
+
+## Proje Yapısı
+```text
+backend/    # Express API, modeller, router’lar, migration’lar
+frontend/   # UI uygulaması
